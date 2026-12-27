@@ -1,0 +1,13 @@
+# LINK Connect build progress
+- Project initialized with Next.js, strict TypeScript, Tailwind, SQLite transaction repository and Firebase adapter.
+- Core model and credential services implemented.
+- Current: API, customer/manufacturing UI, tap experiences, tests.
+- Customer/admin navigation, manufacturing generation, public simulator, QR code, activation, device editor, all ten mode renderers, shared profiles, recovery, lost override, transfer, account settings, activity and in-app notifications implemented.
+- Local seeded SQLite database created. Firebase Admin pilot adapter and auth UI included, not live-tested.
+- Initial unit tests: 13/13 passed. Initial TypeScript check passed. Initial production build passed. Lint reached zero errors, with warnings. First E2E attempt blocked by a stale development-server lock; retry with isolated build directory.
+- Documentation and launch command prepared.
+- Fixed strict browser locator/heading ambiguity, made form labels explicit, confirmed keyboard focus and responsive navigation. Fixed demo seed last-interaction timestamps.
+- Added admin activation credential replacement, independent moderation block, ownership retirement workflow, PWA PNG icons, trusted Firebase role CLI, and guarded setup against Firebase/production.
+- Final checks: 13 unit tests passed, all 3 Playwright API/browser tests passed in 14.7 seconds, TypeScript passed, lint completed with 0 errors and 10 warnings, production build passed.
+- Production local-auth refusal verified; seed database integrity verified. Desktop and mobile reviewed visually.
+- Delivery: source archive, SQLite demonstration seed, launcher, all requested documentation. Remaining: live Firebase integration, normalized cloud schema, commercial security/release review, richer mode fields, dynamic family editor, actual NFC writer and field testing. See DEVELOPMENT_REPORT.md.

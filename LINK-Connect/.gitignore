@@ -1,0 +1,32 @@
+# Dependencies and generated builds
+node_modules/
+.next/
+.next-e2e*/
+out/
+build/
+dist/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables and credentials
+.env*
+!.env.example
+*service-account*.json
+*serviceAccountKey*.json
+*.pem
+*.key
+
+# Local databases and runtime data
+data/
+*.db
+*.db-*
+*.sqlite*
+*.sqlite3*
+
+# Tests and logs
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store

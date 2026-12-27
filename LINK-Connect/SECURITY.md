@@ -1,0 +1,18 @@
+# Security notes and release gates
+
+## Implemented
+- Server-side session validation and role/ownership checks on writes; customer signup cannot assign roles. Local sessions use random tokens stored only as hashes and HTTP-only SameSite Strict cookie. Firebase pilot verifies ID token, verified email, and Admin SDK session cookies.
+- Local demo authentication refuses production NODE_ENV. Firebase mode requires HTTPS base URL, rate secret, project and Admin credentials. No production secrets in source.
+- Activation/transfer random codes are securely hashed; activation is single-use and assigned atomically. Transfers expire after 24 hours, require confirmation and reset the previous public configuration. The old owner's private data never becomes the recipient's data.
+- Zod schema checks and React escaping; no arbitrary HTML and no server fetch of customer URLs. HTTPS links only, no embedded URL credentials. User-controlled image URLs load in visitors' browsers, so only use trusted hosts.
+- POST origin check, payload limits, session cookies, response cache-control no-store, content type, anti-framing, permission and referrer policies, CSP. Public tap returns only explicitly derived public configuration. Privileged actions create an audit entry.
+- Rate limits stored in the transactional repository, plus recovery honeypot. Raw IPs are not stored in analytics records.
+
+## Remaining safeguards and limitations
+NFC tags are publicly readable, cloneable and cannot prove presence, identity or ownership. A web visit may not be a physical NFC tap. LINK does not include GPS. A copied QR or URL opens the same public experience. Public Wi-Fi data is visible to everyone. Device and profile managers should not publish private data unless they intend to make it public.
+
+This is a **local pilot, not a security-certified production service**. The optional Firebase adapter has not been integration-tested against a live project. A single-document Firestore snapshot is limited to 1 MiB and serializes all writes; migrate before launch. Production role bootstrap requires a trusted server-side operator; no client role assignment. The rate limiter relies on a trusted reverse proxy to overwrite forwarded IP headers; do not trust arbitrary client-supplied headers. Add a distributed trusted edge limiter, CAPTCHA or abuse screening, monitoring, admin MFA, revocation, robust audit retention, and a security assessment before public deployment. CSP uses inline script/style allowances for Next hydration, tightening with nonces recommended. Firebase account deletion is not a cross-service transaction; use a durable deletion job and reconciliation before production. Local password reset is an explicitly labeled simulation; no email provider is configured. Notification preferences are stored, but optional email notifications are not implemented.
+
+No image uploads: HTTPS URL references only. Third-party image providers see visitor network information; proxying through a reviewed, allowlisted image service is a future improvement. Custom links use an explicit onward navigation rather than an automatic redirect; this leaves room for abuse reports. Administrators can block a LINK independently of owner settings. URL validation does not prove the destination is benign.
+
+Demo reset is destructive and explicitly initiated. Keep SQLite and real activation exports outside version control. Never put the activation code into NFC NDEF or a public QR. No direct Firestore client reads/writes are permitted by the rules. Production requires working backup/restore, independent security review, privacy policy, breach response, and data protection process.
